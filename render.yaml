@@ -1,0 +1,25 @@
+services:
+  - type: worker
+    name: ashna-ai-bot
+    runtime: python
+    plan: starter
+    buildCommand: pip install -r requirements.txt
+    startCommand: python main.py
+    autoDeploy: true
+    envVars:
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: TEXT_MODEL
+        value: gemini-2.5-flash
+      - key: IMAGE_MODEL
+        value: gemini-2.5-flash-image
+      - key: HISTORY_LIMIT
+        value: "16"
+      - key: DB_PATH
+        value: /var/data/bot.db
+    disk:
+      name: botdata
+      mountPath: /var/data
+      sizeGB: 1
